@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lextag Ranked Draft</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#08111f;
+color:white;
+overflow-x:hidden;
+}
+
+/* Fond Gaming */
+
+body{
+background-image:url("background.jpg");
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+background-repeat:no-repeat;
+color:white;
+overflow-x:hidden;
+}
+
+@keyframes bgMove{
+from{transform:scale(1);}
+to{transform:scale(1.08);}
+}
+
+/* Navbar */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,.5);
+backdrop-filter:blur(10px);
+z-index:999;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:12px;
+font-size:2rem;
+font-weight:800;
+color:#ffcc00;
+}
+
+.logo img{
+height:55px;
+width:auto;
+}
+nav ul{
+display:flex;
+gap:20px;
+list-style:none;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:600;
+}
+
+nav a:hover{
+color:#ffcc00;
+}
+
+/* Hero */
+
+.hero{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:120px 20px;
+}
+
+.hero h1{
+font-size:4rem;
+margin-bottom:20px;
+}
+
+.hero span{
+color:#ffcc00;
+}
+
+.hero p{
+max-width:800px;
+margin:auto;
+font-size:1.15rem;
+line-height:1.7;
+color:#ddd;
+}
+
+.btn{
+display:inline-block;
+margin-top:30px;
+padding:15px 35px;
+background:#ffcc00;
+color:black;
+font-weight:700;
+border-radius:50px;
+text-decoration:none;
+}
+
+section{
+padding:100px 8%;
+}
+
+.title{
+text-align:center;
+font-size:3rem;
+margin-bottom:50px;
+}
+
+/* Cards */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+}
+
+.card{
+background:#13213d;
+padding:20px;
+border-radius:20px;
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-10px) scale(1.02);
+box-shadow:0 0 30px rgba(255,204,0,.25);
+}
+
+.card img{
+width:100%;
+height:280px;
+object-fit:contain;
+background:#0d172b;
+border-radius:15px;
+padding:15px;
+margin-bottom:15px;
+}
+
+.card h3{
+color:#ffcc00;
+margin-bottom:10px;
+}
+
+/* Draft */
+
+select{
+width:100%;
+padding:15px;
+border:none;
+border-radius:12px;
+font-size:1rem;
+}
+
+.result{
+margin-top:20px;
+padding:20px;
+background:#0d172b;
+border-radius:15px;
+}
+
+/* Ranks */
+
+.ranks{
+text-align:center;
+}
+
+.ranks img{
+width:100%;
+max-width:900px;
+border-radius:20px;
+box-shadow:0 0 40px rgba(255,204,0,.2);
+}
+
+/* Stats */
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.stat{
+background:#13213d;
+padding:30px;
+border-radius:20px;
+text-align:center;
+}
+
+.stat h2{
+font-size:3rem;
+color:#ffcc00;
+}
+
+/* Footer */
+
+
+
+footer{
+padding:40px;
+text-align:center;
+background:#05070d;
+color:#aaa;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:2.5rem;
+}
+
+.title{
+font-size:2rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+    <img src="logo.png" alt="Logo">
+    <span>Lextag Ranked</span>
+</div>
+
+<ul>
+<li><a href="#meta">Meta</a></li>
+<li><a href="#draft">Draft</a></li>
+<li><a href="#counter">Counter</a></li>
+<li><a href="#ranks">Ranks</a></li>
+<li><a href="#stats">Stats</a></li>
+</ul>
+
+</nav>
+
+<section class="hero">
+
+<div>
+
+<h1>Push to <span>Masters & Pro</span> 🚀</h1>
+
+<p>
+
+ Hey Player 🦋
+
+Draft diff = free elo for you !
+
+You want to hit masters but you are still stuck in mythic/legendary ? 
+This site is for you 🩵
+Here, you can learn about meta, drafting and ranked.
+Good luck ! 
+
+</p>
+
+<a href="#meta" class="btn">Voir la Meta</a>
+
+</div>
+
+</section>
+
+<section id="meta">
+
+<h2 class="title">🔥 Current Meta</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<img src="clancy.webp" alt="Clancy">
+
+<h3>🦀 Clancy</h3>
+
+<p>
+
+Tier S+
+
+Late game monster.
+
+Si Clancy atteint ses upgrades tranquillement,
+la game devient très vite impossible.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<img src="edgar.webp" alt="Edgar">
+
+<h3>💀 Edgar</h3>
+
+<p>
+
+Très fort contre les joueurs mal positionnés et parfait pour mettre la pression.
+
+Mais attention :
+
+En draft compétitive il est souvent très facile à counter.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<img src="mortis.webp" alt="Mortis">
+
+<h3>💫Mortis</h3>
+
+<p>
+
+Un Mortis doit jouer sur sa mobilité et ne jamais être prévisible, essayez de toujours viser.
+
+Mortis est un assassin. Son rôle est de surgir, mettre tout ce qu'il a en réserve le plus rapidement possible tout en étant intouchable car il bouge dans tous les sens, puis de fuir. Repérez les cibles à environ 3000 points de vie, si ce n'est pas une Shelly avec son super armé, en général, vous pouvez les tuer.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<img src="Crow.webp" alt="crow">
+
+<h3>🩵Crow</h3>
+
+<p>
+Corbac doit dissuader ses ennemis d'attaquer avec son poison et favoriser un triple kill avec son hypercharge.
+
+Prenez son gadget qui ralentit et occupez-vous de teamwipe.
+
+</p>
+
+</div>
+
+<div class="card">
+
+
+<img src="Colette.webp" alt="colette">
+
+<h3>🩵Colette</h3>
+<p>  Main attack first, super then
+SCORE IN BRAWLBALL THANKS TO THE SUPER AND "PUSH IT"
+CANCEL ENEMIES’ SUPER WITH "PUSH IT"
+</p>
+
+
+
+</div>
+
+</div>
+
+</section>
+
+<section id="draft">
+
+<h2 class="title">🎯 Draft Assistant</h2>
+
+<div class="card">
+
+<select id="draftChoice">
+
+<option value="">Choisir un style</option>
+
+<option value="control">Control</option>
+
+<option value="aggressive">Aggro</option>
+
+<option value="tank">Tank</option>
+
+<option value="Healers">Healers</option>
+
+<option value="Assassins">Assassins</option>
+
+<option value="Snipers">Snipers</option>
+
+</select>
+
+<div id="draftResult" class="result">
+
+
+
+</div>
+
+</div>
+
+</section>
+
+<section id="counter">
+
+<h2 class="title">❌ Counter Finder</h2>
+
+<div class="card">
+
+<select id="counterChoice">
+
+<option value="">Choisir un brawler</option>
+
+<option value="edgar">Edgar</option>
+
+<option value="clancy">Clancy</option>
+
+</select>
+
+<div id="counterResult" class="result">
+
+Choisis un brawler.
+
+</div>
+
+</div>
+
+</section>
+
+<section id="ranks">
+
+<h2 class="title">🏆 Ranked Ranks</h2>
+
+<div class="ranks">
+
+<!-- Renomme ton image envoyée en ranks.png -->
+
+<img src="ranks.png" alt="Ranks Brawl Stars">
+
+<p style="margin-top:20px;">
+
+Bronze • Silver • Gold • Diamond • Mythic • Legendary • Masters • Pro
+
+</p>
+
+</div>
+
+</section>
+
+<section id="stats">
+
+<h2 class="title">📈 Ranked Stats</h2>
+
+<div class="stats">
+
+<div class="stat">
+<h2>104</h2>
+<p>Brawlers</p>
+</div>
+
+<div class="stat">
+<h2>8</h2>
+<p>Ranks</p>
+</div>
+
+<div class="stat">
+<h2>Top 0.1%</h2>
+<p>Pour atteindre Pro</p>
+</div>
+
+<div class="stat">
+<h2>∞</h2>
+<p>Possibilités de Draft</p>
+</div>
+
+</div>
+
+</section>
+<section id="socials">
+
+<h2 class="title">📱 Lextag Socials</h2>
+
+<div style="text-align:center;">
+
+
+
+<a class="btn" href="https://www.tiktok.com/@Lextag93" target="_blank">
+🎵 TikTok
+</a>
+
+
+
+</div>
+
+</section>
+<footer>
+
+⭐ Bawl Draft By Lextag
+
+<br><br>
+
+"Draft diff = Free elo."
+
+</footer>
+
+<script>
+
+const draftChoice =
+document.getElementById("draftChoice");
+
+const draftResult =
+document.getElementById("draftResult");
+
+draftChoice.addEventListener("change",()=>{
+
+    
+if(draftChoice.value==="Snipers"){
+
+draftResult.innerHTML=`
+🩵 SNIPERS META
+
+• Piper
+
+• Pierce
+
+• Colt
+
+• Angelo
+
+• Belle
+
+• Bea
+
+• Nani
+
+• Arkad
+
+• Ricochet
+
+• Brock
+
+• Spike
+
+• Mister P
+
+
+Parfait pour faire de beaux clips !
+`;
+
+}
+if(draftChoice.value==="Assassins"){
+
+draftResult.innerHTML=`
+🩵 ASSASSINS META
+
+• Cordelius
+• Leon
+• Fang
+• Edgar
+• Sam
+• Carl
+• Gray
+• Buzz
+• Mortis
+• Stu
+• Corbac
+• Colette
+
+
+Parfait pour counter najia
+`;
+
+}
+    if(draftChoice.value==="control"){
+
+draftResult.innerHTML=`
+🔥 CONTROL META
+
+• Gene
+• Belle
+• Sandy
+• Juju
+
+Parfait pour prendre le contrôle de la map.
+`;
+
+}
+
+if(draftChoice.value==="aggressive"){
+
+draftResult.innerHTML=`
+⚡ AGGRO META
+
+• Kenji
+• Shade
+• Mortis
+`;
+
+}
+
+if(draftChoice.value==="tank"){
+
+draftResult.innerHTML=`
+🛡️ TANK META
+
+• Frank
+• Buster
+• Ash
+
+Très forts avec du support.
+`;
+
+}
+
+if(draftChoice.value==="Healers"){
+
+draftResult.innerHTML=`
+⚡ HEALERS META
+
+• Byron
+• Poco
+• Pam
+• Glowy
+`;
+
+}
+
+});
+
+const counterChoice =
+document.getElementById("counterChoice");
+
+const counterResult =
+document.getElementById("counterResult");
+
+counterChoice.addEventListener("change",()=>{
+
+if(counterChoice.value==="edgar"){
+
+counterResult.innerHTML=`
+❌ Counters Edgar :
+
+• Gale
+• Shelly
+• Surge
+
+Ne le first-pick pas sur les maps ouvertes.
+`;
+
+}
+
+if(counterChoice.value==="clancy"){
+
+counterResult.innerHTML=`
+❌ Counters Clancy :
+
+• Piper
+• Belle
+• Nani
+
+Empêche-le de monter ses upgrades.
+`;
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
+```
+
+```
+
+     
